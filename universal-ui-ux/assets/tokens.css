@@ -1,0 +1,159 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Token starting point — universal-ui-ux
+   Replace the hue (258) and the type faces. Do not ship this unedited;
+   it is a skeleton, not a design.
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Primitives: neutral ramp, tinted toward the accent hue ───────────── */
+  --n-0:   oklch(0.99 0.003 258);
+  --n-50:  oklch(0.97 0.005 258);
+  --n-100: oklch(0.94 0.007 258);
+  --n-200: oklch(0.89 0.009 258);
+  --n-300: oklch(0.80 0.011 258);
+  --n-400: oklch(0.66 0.014 258);
+  --n-500: oklch(0.54 0.016 258);
+  --n-600: oklch(0.44 0.016 258);
+  --n-700: oklch(0.34 0.015 258);
+  --n-800: oklch(0.25 0.013 258);
+  --n-900: oklch(0.18 0.012 258);
+
+  /* ── Primitives: accent (one, used scarcely) ──────────────────────────── */
+  --a-300: oklch(0.76 0.13 258);
+  --a-500: oklch(0.62 0.19 258);
+  --a-600: oklch(0.54 0.19 258);
+
+  /* ── Primitives: state ────────────────────────────────────────────────── */
+  --ok-500:   oklch(0.66 0.16 150);
+  --warn-500: oklch(0.76 0.15  75);
+  --bad-500:  oklch(0.60 0.20  27);
+
+  /* ── Semantic aliases — components reference ONLY these ───────────────── */
+  --surface:        light-dark(var(--n-0),   var(--n-900));
+  --surface-sunken: light-dark(var(--n-50),  oklch(0.15 0.012 258));
+  --surface-raised: light-dark(#fff,         var(--n-800));
+  --text:           light-dark(var(--n-800), var(--n-50));
+  --text-muted:     light-dark(var(--n-500), var(--n-300));
+  --border:         light-dark(var(--n-200), var(--n-700));
+  --border-strong:  light-dark(var(--n-300), var(--n-600));
+  --accent:         light-dark(var(--a-600), var(--a-300));
+  --accent-contrast: light-dark(#fff, var(--n-900));
+  --focus:          var(--accent);
+  --success:        var(--ok-500);
+  --warning:        var(--warn-500);
+  --danger:         var(--bad-500);
+
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  --font-display: /* pick one with a point of view */ ui-serif, Georgia, serif;
+  --font-body:    ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+
+  /* fluid scale — display moves a lot, body barely moves */
+  --step--1: clamp(0.833rem, 0.80rem + 0.16vw, 0.938rem);
+  --step-0:  clamp(1rem,     0.96rem + 0.22vw, 1.125rem);
+  --step-1:  clamp(1.25rem,  1.16rem + 0.45vw, 1.5rem);
+  --step-2:  clamp(1.563rem, 1.39rem + 0.86vw, 2rem);
+  --step-3:  clamp(1.953rem, 1.65rem + 1.51vw, 2.75rem);
+  --step-4:  clamp(2.441rem, 1.93rem + 2.56vw, 4rem);
+
+  --leading-tight: 1.1;
+  --leading-body:  1.6;
+  --tracking-display: -0.02em;
+  --tracking-caps:     0.08em;
+  --measure: 68ch;
+
+  /* ── Space ────────────────────────────────────────────────────────────── */
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem;
+  --space-4: 1rem;    --space-5: 1.5rem;  --space-6: 2rem;
+  --space-7: 3rem;    --space-8: 4rem;    --space-9: 6rem;
+
+  /* ── Radius ───────────────────────────────────────────────────────────── */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* ── Elevation — shadow in light, lighter surface in dark ─────────────── */
+  --elev-1: light-dark(0 1px 2px oklch(0 0 0 / 0.06), none);
+  --elev-2: light-dark(0 2px 4px oklch(0 0 0 / 0.06), 0 1px 0 oklch(1 0 0 / 0.04) inset);
+  --elev-3: light-dark(0 8px 24px oklch(0 0 0 / 0.10), 0 1px 0 oklch(1 0 0 / 0.06) inset);
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in:  cubic-bezier(0.6, 0, 1, 1);
+
+  /* ── Layout ───────────────────────────────────────────────────────────── */
+  --container: 90rem;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  margin-block: 0 var(--space-4);
+}
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+
+p { text-wrap: pretty; max-inline-size: var(--measure); }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Full-height without the 100vh mobile bug */
+.full-height { min-block-size: 100dvh; }
+
+/* Safe areas on any fixed edge element */
+.edge-bottom {
+  padding-block-end: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  padding-inline: calc(var(--space-4) + env(safe-area-inset-left,  0px))
+                  calc(var(--space-4) + env(safe-area-inset-right, 0px));
+}
+
+/* Touch targets scale up where the pointer is coarse */
+@media (pointer: coarse) {
+  :where(button, a.button, [role="button"]) { min-block-size: 44px; }
+}
+
+/* Hover states only where hover exists */
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: var(--surface-sunken); }
+}
+
+/* Foldable: two side-by-side segments — nothing crosses the hinge */
+@media (horizontal-viewport-segments: 2) {
+  .split { display: flex; }
+  .split > :first-child { inline-size: env(viewport-segment-width 0 0); }
+  .split > :last-child  { inline-size: env(viewport-segment-width 1 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -112,8 +112,9 @@ approval or changes before suggesting any further build work.
 ## Handoff
 
 Once the wireframe is approved, say plainly that the next step — tokens, responsive build,
-component code, icon wiring, anti-slop critique — is `universal-ui-ux`'s job, and offer to
-continue there. Don't silently start building; taste and stack were the deliverable here.
+component code, icon wiring, anti-slop critique, and device verification — is `universal-ui-ux`'s
+job, and offer to continue there. Don't silently start building; taste and stack were the
+deliverable here.
 
 ## Working style
 
