@@ -16,6 +16,7 @@ This file is the practical half of Stage 7. `failure-catalog.md` is *what* goes 
 3. Recipes — the checks worth writing by hand
 4. How verification lies to you
 5. Reporting a fix
+6. The review loop
 
 ---
 
@@ -212,3 +213,24 @@ which assumption was faulty, which is the part that generalizes.
 
 And when a bug turns out to predate the change you are making, say so — with when it was introduced
 and why it was invisible until now. That tells them where else to look.
+
+---
+
+## 6. The review loop
+
+Verification is not a stage you reach once. It is a loop you run after every meaningful change,
+and it is cheap enough to run often.
+
+1. **Screenshot everything first**, before any change, at desktop 1440, laptop 1024 and 1280,
+   tablet 768 and phone 390. Review at 2× zoom — half of what matters is invisible at 100%.
+2. **Run the automated audit per page and per width.** Horizontal overflow, elements past the
+   right edge, clipped text, JS errors. Fix what it finds, then rerun until clean. Screenshots
+   alone miss every one of these, because an overflowing element looks fine in a viewport-clipped
+   capture.
+3. **Review each section close up after every change**, not just the full page. Full-page captures
+   hide exactly the spacing and alignment problems that close review catches.
+4. **Commit only when the build passes, the tests pass and the audit is clean.** All three, not
+   two of three.
+
+The order matters: screenshots before changes give you the before-and-after pair that §5 requires
+for a fix report.

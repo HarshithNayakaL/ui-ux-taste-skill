@@ -1,6 +1,6 @@
 ---
 name: universal-ui-ux
-description: End-to-end UI/UX design, build, and verification for any interface - web apps, dashboards, marketing sites, mobile apps, landing pages, design systems. ASCII wireframes first, researches the current year's design standards by web search instead of stale training data, holds up from phone to foldable to ultrawide, wires Hugeicons, runs an anti-AI-slop pass, then proves the result on device profiles by measuring the DOM instead of trusting screenshots. Use whenever the user asks to design, build, redesign, review or improve any interface, screen, page, layout, component or dashboard - including vague asks like "make this look good", "the UI feels generic", "make it modern", or when handed a Figma link, screenshot, or existing frontend. Use it equally to diagnose broken UI - a control that does nothing on a phone, layout collapsing when the keyboard opens, text invisible in one theme, clipping at narrow widths, "fine on desktop but not mobile". Also for UX with no visuals yet - IA, user flows, wireframes.
+description: End-to-end UI/UX design, build, and verification for any interface - web apps, dashboards, marketing sites, mobile apps, landing pages, design systems. ASCII wireframes first, researches the current year's design standards by web search instead of stale training data, carries concrete B2B marketing-page and dashboard patterns, holds up from phone to foldable to ultrawide, wires Hugeicons, runs an anti-AI-slop pass, then proves the result on device profiles by measuring the DOM instead of trusting screenshots. Use whenever the user asks to design, build, redesign, review or improve any interface, screen, page, layout, component or dashboard - including vague asks like "make this look good", "the UI feels generic", "make it modern", or when handed a Figma link, screenshot, or existing frontend. Use it equally to diagnose broken UI - a control that does nothing on a phone, layout collapsing when the keyboard opens, text invisible in one theme, clipping at narrow widths, "fine on desktop but not mobile". Also for UX with no visuals yet - IA, user flows, wireframes.
 ---
 
 # Universal UI/UX
@@ -66,7 +66,10 @@ Minimum research pass — three to six searches:
 - The medium: `<CSS|SwiftUI|Jetpack Compose|React Native> layout best practices <current year>`
 - One primary source read in full via web_fetch, not just a snippet.
 
-Source list, ordered by usefulness, in `references/trend-research.md`. Tubik Studio's blog
+Source list, ordered by usefulness, in `references/trend-research.md`; the specific shipped work
+to look at — component libraries, dashboard kits, design X search terms, logo sources — is in
+`references/inspiration-sources.md`. Take layout, spacing and mood from a reference; never its
+brand marks, copy, or licensed source. Tubik Studio's blog
 (`https://blog.tubikstudio.com/`) is the standing first stop — it publishes annual trend breakdowns
 and case studies with real reasoning rather than mood boards. Read the actual argument in a trend
 piece, not the adjectives.
@@ -164,6 +167,16 @@ The non-negotiable floor for any built UI:
 - Content max-width capped so 3440px monitors do not produce 200-character line lengths.
 - Visible keyboard focus. Reduced motion respected. Contrast ≥ 4.5:1 for body text.
 
+### B2B pages and dashboards
+
+If you are building a marketing page that has to convert or an app dashboard that has to survive
+daily use, read `references/b2b-and-dashboard.md` before laying out sections. It is the specific
+layer under the floor above: one container width held across nav/sections/footer, container
+queries for app chrome because the sidebar makes the viewport lie, tint rhythm instead of twelve
+white sections, demos as a vertical timeline rather than a grid, secondary text that is not washed
+out, the combined closing-CTA-and-footer block, and the control rules (never a native `<select>`,
+hover-revealed row actions always reachable on touch).
+
 ### Icons
 
 Use **Hugeicons** as the default icon system. Setup, framework-specific imports, MCP server usage,
@@ -241,6 +254,11 @@ degrades instead of dying. Read `references/device-verification.md` for what eac
 recipes worth writing by hand, and — importantly — the ways verification itself produces false
 results.
 
+Verification is a loop, not a gate you pass once: screenshot at 1440/1280/1024/768/390 before
+changing anything, run the audit per page and per width, fix, rerun until clean, and review each
+section close up — not just the full page — after every change. Commit only when the build passes,
+the tests pass and the audit is clean. The loop is in `references/device-verification.md` §6.
+
 `references/failure-catalog.md` is the companion: the specific bug classes, why each one hides, and
 the fix. Scan it before building so you don't write them; walk it here so you don't ship them.
 
@@ -289,6 +307,8 @@ Read these when the corresponding stage comes up — they are the substance, thi
 | `references/trend-research.md` | Stage 1 — source list, search patterns, how to read a trend piece |
 | `references/tokens-and-motion.md` | Stage 4 — token architecture, fluid type, motion, theming |
 | `references/icons-and-assets.md` | Stage 5 — Hugeicons setup per framework, MCP usage, icon discipline |
+| `references/inspiration-sources.md` | Stage 1 — component libraries, dashboard kits, design X, logo sourcing, and what not to take |
+| `references/b2b-and-dashboard.md` | Stage 5 — concrete layout, spacing, type, control, footer and agentic-UI rules for B2B pages and dashboards |
 | `references/anti-slop.md` | Stage 6, always — the tell-list and the kill-list |
 | `references/failure-catalog.md` | Before building and again at Stage 7 — bugs that survive visual review |
 | `references/device-verification.md` | Stage 7 — how to prove it, and how verification lies to you |

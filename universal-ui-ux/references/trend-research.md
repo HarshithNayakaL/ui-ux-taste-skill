@@ -53,6 +53,10 @@ trends returns stale results that feel current because they are dated.
 
 Ordered by usefulness for this pipeline.
 
+These are sources for the *argument* — what is current and why. For the specific shipped work to
+look at (component libraries, dashboard kits, design X, logo sources), see
+`inspiration-sources.md`.
+
 **Standing first stop**
 
 - **Tubik Studio blog** — `https://blog.tubikstudio.com/` — annual trend breakdowns plus case

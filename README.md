@@ -94,6 +94,14 @@ gets made.
 viewports minimum — 390, 834, 1440, plus a 690 fold-open frame for consumer mobile. Iterating on
 ASCII costs seconds; iterating on built components costs an afternoon.
 
+**It carries real B2B and dashboard patterns, not just principles.** One container width held
+across nav, sections and footer. Container queries for app chrome, because a sidebar makes the
+viewport lie about available width. Tint rhythm instead of twelve white sections. Multi-step demos
+as a vertical timeline rather than a grid that shrinks each one below legibility. Secondary text at
+or above `#52525b`, because washed-out grey is the complaint that comes back every time. Never a
+native `<select>`. Hover-revealed row actions always given a touch path. A combined
+closing-CTA-and-footer block, because a plain link list reads as unfinished.
+
 **Stages 6 and 7 are different jobs.** Stage 6 asks *is this good* — a question of taste, answered
 by looking. Stage 7 asks *is this true* — whether the thing you believe you built is the thing that
 renders. The second can't be answered by looking, because those bugs look correct to whoever wrote
@@ -125,8 +133,10 @@ a phone", "fine on desktop but not mobile", "text is invisible in dark mode".
 | `references/ascii-wireframing.md` | Notation, templates, worked multi-viewport examples |
 | `references/responsive-matrix.md` | Breakpoints, foldables, safe areas, `dvh`, container queries |
 | `references/trend-research.md` | Source list and how to read a trend piece for its argument |
+| `references/inspiration-sources.md` | Component libraries, dashboard kits, design X search terms, logo sourcing, and what not to take |
 | `references/tokens-and-motion.md` | Token architecture, fluid type, motion, theming |
 | `references/icons-and-assets.md` | Hugeicons setup per framework, MCP usage, icon discipline |
+| `references/b2b-and-dashboard.md` | Concrete layout, spacing, type, control, footer and agentic-UI rules for B2B pages and dashboards |
 | `references/anti-slop.md` | The tell-list and the kill-list |
 | `references/failure-catalog.md` | Bug classes that survive visual review, and why each hides |
 | `references/device-verification.md` | How to prove it — and how verification itself lies to you |

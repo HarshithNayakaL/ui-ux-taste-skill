@@ -19,6 +19,7 @@ Use this two ways: scan it before building (so you don't write them), and walk i
 5. Theme and color
 6. Dependencies and environment
 7. Reasoning failures — bugs in the fix, not the code
+8. Build and integration traps
 
 ---
 
@@ -396,3 +397,57 @@ curl -sS https://app.example.com/ | grep -o '<meta name="viewport"[^>]*>'
 
 A report against a stale build and a real regression look identical in a screenshot. Checking takes
 ten seconds and decides whether you are debugging or waiting for a deploy.
+
+---
+
+## 8. Build and integration traps
+
+Not rendering bugs — these break at build, mount or commit time. They cost an afternoon each the
+first time you meet them and five minutes every time after.
+
+### 8.1 A strict CSP blocks components that inject `<style>`
+
+A `style-src 'self'` policy silently kills any library that writes a `<style>` tag at runtime — the
+component mounts, renders unstyled, and throws nothing useful. The page looks like a CSS build
+failure rather than a policy refusal.
+
+Check the console for CSP violation reports, then extract the library's CSS to a real file and
+import it. Do not widen the policy to `'unsafe-inline'` to make a component work.
+
+### 8.2 Old global CSS overrides Tailwind
+
+Legacy global stylesheets load at the same specificity as utility classes and win on source order,
+so utilities appear to do nothing on exactly the elements the old CSS touched. Wrap the legacy
+sheet in `@layer base` — layered styles lose to unlayered utilities regardless of source order:
+
+```css
+@layer base {
+  /* legacy global stylesheet here */
+}
+```
+
+This is also the fix when a utility works on a new component and not on an old one.
+
+### 8.3 Base UI's `data-orientation` needs custom variants
+
+Base UI components express orientation as `data-orientation="horizontal|vertical"`, which Tailwind
+has no built-in variant for. Register them once rather than writing arbitrary-variant selectors at
+every call site:
+
+```js
+matchVariant('orientation', (v) => `&[data-orientation="${v}"]`)
+```
+
+### 8.4 A React root mounted from a click handler crashes on unmount
+
+Creating a root inside a click handler and swapping it synchronously throws `removeChild` — React
+is unmounting a node the handler is still inside. Two fixes, both needed:
+
+- Defer the swap with `setTimeout(..., 0)` so the handler finishes first.
+- Give each view its own host element rather than reusing one container.
+
+### 8.5 Pushing over remote commits
+
+Merge remote commits on `main` before pushing — never force-push a shared branch. After the merge,
+**rebuild generated assets**: a merge resolves source files, not build output, and a stale bundle
+committed over a merged source tree produces a deployment that matches neither side.

@@ -65,6 +65,9 @@ absence of a decision.
   body copy.** The universal "features" section. If the features genuinely differ in importance,
   the layout should say so.
 - **Decorative dot grids, floating orbs, animated gradient meshes** with nothing behind them.
+- **Washed-out grey secondary text.** The single most common complaint on AI-built pages, and the
+  easiest to fix. Secondary text at or above `oklch(0.41)` / `#52525b`; never `text-white/70` over
+  a busy background. See `b2b-and-dashboard.md` §3.
 
 **The calibration question for each:** did the brief ask for this, or did it arrive by default? A
 brief that names a direction always wins — follow it exactly, including when it asks for one of the
